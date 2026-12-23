@@ -1,73 +1,82 @@
 <div align="center">
-  <img src="docs/assets/luminous-milk.png" width="160" alt="Luminous Milk logo — magenta void bunny">
 
-  # Luminous Milk
+<img src="docs/assets/luminous-milk.png" alt="Luminous Milk logo" width="160">
 
-  **Bring your legal PC copy of *Milk inside a bag of milk inside a bag of milk* to PlayStation Portable (PSP), PPSSPP, Windows, and Linux.**
+# Luminous Milk
 
-  Built on the **Luminous Rabbit** C++/SDL2 visual novel runtime — **pure Python Ren'Py `RPA-3.0` converter** with **`English` & `Español` language support**, bundled `ffmpeg` (`imageio-ffmpeg`), and zero copyrighted game assets included.
+Bring your legal PC copy of **Milk inside a bag of milk** (Ren'Py `RPA-3.0`) to **PSP**, **PPSSPP**, **Windows**, and **Linux**.
+
+![Platform](https://img.shields.io/badge/platform-PSP%20%7C%20PPSSPP%20%7C%20Windows%20%7C%20Linux-informational)
+![Engine](https://img.shields.io/badge/engine-C%2B%2B17%20%2F%20SDL2-00599C)
+![Version](https://img.shields.io/badge/version-v0.1.5-blue)
+![Assets](https://img.shields.io/badge/game%20files-not%20included-green)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 </div>
+
+> [!CAUTION]
+> **Sensitive Content Warning (Mental Health)**
+>
+> *Milk inside a bag of milk inside a bag of milk* is a **non-explicit** psychological visual novel depicting **severe anxiety, psychosis, intrusive thoughts, mental distress**, and stark high-contrast magenta/black visuals.
+>
+> This repository contains **ZERO copyrighted, NSFW, or explicit game content** — only original MIT-licensed engine code, conversion tools, open-source fonts, documentation, and original branding. You must supply your own legally obtained PC copy to build and run it.
 
 ---
 
 ## Screenshots
 
-| Home Menu | Route Flowchart |
-| :---: | :---: |
-| ![Home Menu](docs/screenshots/home-menu.png) | ![Route Flowchart](docs/screenshots/flowchart.png) |
-| **Gameplay** | **Choices** |
-| ![Gameplay](docs/screenshots/gameplay-milk.png) | ![Choices](docs/screenshots/choice-milk.png) |
-| **Scripts & RPA-3.0 Tech** | **Stats Summary** |
-| ![Scripts Room](docs/screenshots/room-scripts.png) | ![Stats Room](docs/screenshots/room-stats.png) |
+<p align="center">
+  <img src="docs/screenshots/home-menu.png" width="48%" alt="Home Menu">
+  <img src="docs/screenshots/flowchart.png" width="48%" alt="Route Flowchart">
+</p>
+<p align="center">
+  <img src="docs/screenshots/gameplay-milk.png" width="48%" alt="Gameplay">
+  <img src="docs/screenshots/choice-milk.png" width="48%" alt="Choices">
+</p>
 
 ---
 
-## What is this?
+## Features & Specs
 
-*Milk inside a bag of milk inside a bag of milk* runs on **Ren'Py** with an unencrypted `game/archive.rpa` (`RPA-3.0`) archive (`159 MB`). **Luminous Milk** extracts and compiles your local PC copy into a compact **`~35 MB`** PSP/PC-ready pack in **under a second**:
+- **23 story scenes** compiled from `game/archive.rpa` (`bad.rpy` → `scripts/*.lrvn`, `265` lines, `87` choices)
+- **English & Español** built in — pick your language right in the installer or via `--lang`
+- **16 backgrounds & 7 overlays** framed cleanly in `4:3` on pure black `480×272`
+- **14 BGM & 8 SFX** transcoded via bundled `imageio-ffmpeg` (`~35 MB` total pack)
+- **Themes:** *Milk Void* & *Milk Static* · **Milk Deck** Music Player · **PC Original** pitch-black magenta terminal text box · **36 save slots**
 
-- **23 story scenes** compiled directly from `bad.rpy` → `scripts/*.lrvn` (`264` lines, `87` choices, nested `if`/`elif`/`else`/`jump`, `bend_points` flags, PSP-native choice menus replacing the 3 `renpy.input()` prompts, full `body` climax, and closing `end` scene)
-- **English & Español out of the box** — pick your preferred language right in the installer (or pass `--lang english` / `--lang spanish` on CLI)
-- **16 backgrounds & 7 overlays** framed cleanly in crisp `4:3` centered on pure black `480×272`
-- **14 BGM & 8 SFX tracks** converted cleanly to `.ogg` (using bundled `imageio-ffmpeg` — no manual `ffmpeg` install needed!)
-- **Milk Void** default dark black-and-magenta UI aesthetic tuned for the game (with optional light theme in Settings)
-- Full engine features: **36 save slots**, backlog, auto-mode, skip mode, CG gallery & wallpaper export, **Milk Soundtrack Player** & WAV export, control remapping, and crash logging.
-- Includes the **`SDL_mutex` audio-thread race fix** inherited from *Luminous Song* v0.1.1 / *Luminous Rabbits* v0.1.2.
+- **Converter:** Pure Python + bundled `imageio-ffmpeg` (zero Mono, converts in under 1 second)
+- **Right-aligned XMB art:** `PIC1.PNG` (`480×272`) keeps the left side clear so the PSP XMB game icon never covers the title or logo.
 
-## Quick Setup (GUI Installer)
+## Quick Setup
 
-Download the latest release from [GitHub Releases](https://github.com/nikita-crt/LuminousMilk/releases):
+Download the latest release from **[GitHub Releases](https://github.com/nikita-crt/LuminousMilk/releases/latest)**:
 
-- **Windows:** extract `LuminousMilk-Windows-and-PSP.zip` and run **`LuminousMilkSetup.exe`** (`LuminousMilk.exe` and `EBOOT.PBP` included!).
-- **Linux:** download **`LuminousMilkSetup-x86_64.AppImage`**, mark it executable (`chmod +x LuminousMilkSetup-x86_64.AppImage`), and launch it. *(Zero extra runtimes or manual `ffmpeg` install required!)*
-- **PSP / PPSSPP:** select your **Milk inside a bag of milk** PC folder (containing `game/archive.rpa`), choose **`English`** or **`Español`**, click **Detect PSP** (auto-targets `PSP/GAME/LuminousMilk`), and click **Convert & Prepare**.
+- **Windows:** extract `LuminousMilk-Windows-and-PSP.zip` and run **`LuminousMilkSetup.exe`** (includes PC player + `EBOOT.PBP`).
+- **Linux:** download **`LuminousMilkSetup-x86_64.AppImage`**, run `chmod +x LuminousMilkSetup-x86_64.AppImage`, and launch it (bundles **`EBOOT.PBP`** inside!).
+- **Update existing PSP install in one click:** use **[Luminous Hub](https://github.com/nikita-crt/LuminousHub/releases/latest)**.
 
-## Building from Source
-
-### Native Linux (for testing)
+### CLI Conversion
 
 ```bash
-mkdir -p build
-g++ -std=c++17 -O2 -Wall -Wextra -Isrc \
-  src/main.cpp src/museum.cpp src/music_player.cpp src/pak_archive.cpp \
-  src/soft_ui.cpp src/theme.cpp src/vn_engine.cpp \
-  $(pkg-config --cflags --libs sdl2 SDL2_ttf SDL2_image SDL2_mixer vorbisfile vorbis ogg) \
-  -lz -pthread -lm -o build/LuminousMilk
+python3 tools/build_milk_data.py --game-dir "/path/to/Milk" --work "/path/to/work_dir" --lang english
 ```
 
-### Converting Your Legal Copy (CLI)
+---
 
-```bash
-python3 tools/build_milk_data.py \
-  --game-dir "/path/to/Milk inside a bag of milk inside a bag of milk" \
-  --work "/path/to/work_dir" \
-  --lang english   # or: spanish
-```
+## Luminous Series
 
-Copy `build/LuminousMilk` (or `EBOOT.PBP` on PSP) alongside `psp_data/` renamed to `data/`. On PSP, place both in `ms0:/PSP/GAME/LuminousMilk/`.
+| Project | Target | Themes | Latest |
+| --- | --- | --- | --- |
+| **[Luminous Rabbit](https://github.com/nikita-crt/LuminousRabbit)** | *Yosuga no Sora* (KiriKiri 2) | Sora Summer / Twilight Haruka | `v1.9.13` |
+| **[Luminous Rabbits](https://github.com/nikita-crt/LuminousRabbits)** | *Haruka na Sora* (Entis GLS) | Sora Summer / Twilight Haruka | `v0.1.7` |
+| **[Luminous Song](https://github.com/nikita-crt/LuminousSong)** | *Saya no Uta* (Nitroplus NPA) | Crimson Song / Saya Mist | `v0.1.6` |
+| **[Luminous Milk](https://github.com/nikita-crt/LuminousMilk)** | *Milk inside a bag of milk* (Ren'Py) | Milk Void / Milk Static | `v0.1.5` |
+| **[Luminous Prohibited](https://github.com/nikita-crt/LuminousProhibited)** | *euphoria* (YU-RIS v474) | Prohibited Slate / Clinical White | `v0.1.3` |
+| **[Luminous Black](https://github.com/nikita-crt/LuminousBlack)** | *Bible Black* (ActiveSoft A98) | Obsidian Gold / Crimson Ritual | `v0.1.3` |
+| **[Luminous Hub](https://github.com/nikita-crt/LuminousHub)** | All-in-one PSP `EBOOT.PBP` Updater | Detects PSP & updates all 6 | `v0.1.0` |
 
-## Credits & Licenses
+---
 
-- **Luminous Milk** runtime, `rpa_extract.py`, `rpy_compile.py`, `build_milk_data.py`, and installer: **MIT License** (`LICENSE`).
-- Uses `imageio-ffmpeg` solely to transcode user-owned MP3/WAV audio into `.ogg` at conversion time.
-- No game assets, scripts, audio, or patches are stored in this repository.
+## License & Credits
+
+MIT License (`LICENSE`). *Milk inside a bag of milk inside a bag of milk* is © Nikita Kryukov. MIT-licensed fan port.
