@@ -1,5 +1,13 @@
 # Luminous Milk Release Notes
 
+## v0.1.2
+
+### Added
+
+- **Unified *Luminous Series* PSP XMB art:** upgraded `PIC1.PNG` (`480×272`) and `ICON0.PNG` (`144×80`) with the matching **Luminous Series** layout, **Milk Void** black/magenta palette, title, radial halos, and magenta void bunny mascot.
+
+---
+
 ## v0.1.1
 
 Major QA bugfix release covering **English & Spanish** gameplay, branching logic, long choice wrapping, and exact save/load restoration.
