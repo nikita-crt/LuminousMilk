@@ -1785,39 +1785,24 @@ void draw_styled_textbox(SDL_Renderer *r, const UiTheme &theme, const TextBoxPre
     }
 
     if (prefs.style == BoxStyleId::Original) {
-        // Classic Yosuga no Sora PC dialogue strip: frosted sky-blue gradient + crisp outlined white text.
-        bw = 468;
-        bh = (prefs.size == BoxSizeId::Compact) ? 58 : ((prefs.size == BoxSizeId::Large) ? 88 : 72);
+        // Milk inside a bag of milk PC style: stark pitch-black terminal box with crisp magenta frame.
+        bw = 466;
+        bh = (prefs.size == BoxSizeId::Compact) ? 62 : ((prefs.size == BoxSizeId::Large) ? 98 : 80);
         const int bx = (kScreenW - bw) / 2;
         const int by = kScreenH - bh - (prefs.show_quick_bar ? 15 : 4);
-        const int top_a = std::max(70, std::min(235, prefs.opacity_pct * 195 / 100));
-        const int bot_a = std::max(45, std::min(215, prefs.opacity_pct * 145 / 100));
-        constexpr int kRad = 7;
-        for (int row = 0; row < bh; ++row) {
-            const float t = (bh > 1) ? static_cast<float>(row) / static_cast<float>(bh - 1) : 0.f;
-            const std::uint8_t cr = static_cast<std::uint8_t>(142.f + (222.f - 142.f) * t);
-            const std::uint8_t cg = static_cast<std::uint8_t>(178.f + (236.f - 178.f) * t);
-            const std::uint8_t cb = static_cast<std::uint8_t>(198.f + (244.f - 198.f) * t);
-            const std::uint8_t ca = static_cast<std::uint8_t>(top_a + (bot_a - top_a) * t);
-            int inset = 0;
-            if (row < kRad) {
-                const float dy = static_cast<float>(kRad - row);
-                inset = kRad - static_cast<int>(std::sqrt(std::max(0.f, static_cast<float>(kRad * kRad) - dy * dy)));
-            }
-            ui_fill(r, bx + inset, by + row, bw - inset * 2, 1, {cr, cg, cb, ca});
-        }
-        // Soft glossy white top lip highlight matching the original PC window
-        ui_fill(r, bx + kRad, by, bw - kRad * 2, 1, {246, 251, 255, static_cast<std::uint8_t>(std::min(220, top_a + 35))});
-        ui_fill(r, bx + kRad, by + 1, bw - kRad * 2, 1, {226, 240, 248, static_cast<std::uint8_t>(top_a * 2 / 3)});
+        const std::uint8_t bg_a = static_cast<std::uint8_t>(std::max(140, std::min(252, prefs.opacity_pct * 246 / 100)));
+        ui_fill(r, bx, by, bw, bh, {4, 0, 4, bg_a});
+        ui_stroke_round_rect(r, bx, by, bw, bh, 0, {226, 52, 204, 245});
+        ui_stroke_round_rect(r, bx + 2, by + 2, bw - 4, bh - 4, 0, {128, 22, 114, 195});
 
-        const Rgba pc_fill{255, 255, 255, 255};
-        const Rgba pc_out{20, 28, 38, 248};
+        const Rgba pc_fill{255, 232, 252, 255};
+        const Rgba pc_out{0, 0, 0, 255};
         if (!speaker.empty()) {
             const int sp_sz = std::max(11, font_sz);
-            const int sw = std::max(72, st.measure_width(speaker, sp_sz, FontKind::Title) + 22);
-            ui_fill_round_rect(r, bx + 4, by - 19, sw, 18, 6, {128, 166, 188, static_cast<std::uint8_t>(std::min(235, top_a + 20))});
-            ui_fill(r, bx + 10, by - 19, sw - 12, 1, {246, 251, 255, 190});
-            st.draw_outlined(bx + 15, by - 16, speaker, pc_fill, pc_out, sp_sz, FontKind::Title);
+            const int sw = std::max(68, st.measure_width(speaker, sp_sz, FontKind::Title) + 18);
+            ui_fill(r, bx, by - 19, sw, 18, {4, 0, 4, 248});
+            ui_stroke_round_rect(r, bx, by - 19, sw, 18, 0, {226, 52, 204, 245});
+            st.draw_outlined(bx + 9, by - 16, speaker, {255, 138, 242, 255}, pc_out, sp_sz, FontKind::Title);
         }
 
         const int pad_x = 14;
@@ -1825,7 +1810,7 @@ void draw_styled_textbox(SDL_Renderer *r, const UiTheme &theme, const TextBoxPre
         if (is_end_msg) {
             st.draw_outlined(bx + pad_x, by + pad_y + 2, "End of converted scenario.", pc_fill, pc_out, font_sz, body_kind);
             st.draw_outlined(bx + pad_x, by + pad_y + line_h + 4, "Press Confirm for next scene, or Back for menu.",
-                             {228, 244, 255, 255}, pc_out, std::max(10, font_sz - 1), body_kind);
+                             {242, 152, 232, 255}, pc_out, std::max(10, font_sz - 1), body_kind);
         } else {
             const auto lines = st.wrap_px(text, bw - pad_x * 2 - 14, font_sz, body_kind);
             std::size_t budget = visible_chars;
@@ -1846,19 +1831,8 @@ void draw_styled_textbox(SDL_Renderer *r, const UiTheme &theme, const TextBoxPre
                 }
             }
         }
-
-        if (show_advance_prompt) {
-            const int ay = by + bh - 15 + static_cast<int>(std::sin(elapsed * 4.2f) * 1.5f);
-            const int ax = bx + bw - 19;
-            const Rgba arrow_c{42, 114, 144, 245};
-            const Rgba arrow_rim{244, 250, 255, 235};
-            // Minimal teal-blue return arrow (↵) mimicking the original PC textbox corner glyph
-            ui_fill(r, ax + 6, ay - 3, 5, 9, arrow_rim);
-            ui_fill(r, ax - 1, ay + 2, 12, 5, arrow_rim);
-            ui_fill(r, ax + 7, ay - 2, 3, 7, arrow_c);
-            ui_fill(r, ax + 1, ay + 3, 9, 3, arrow_c);
-            ui_fill(r, ax - 2, ay + 1, 2, 7, arrow_rim);
-            ui_fill(r, ax - 1, ay + 2, 3, 5, arrow_c);
+        if (show_advance_prompt && (static_cast<int>(elapsed * 3.0f) % 2 == 0)) {
+            ui_fill(r, bx + bw - 16, by + bh - 15, 7, 9, {242, 82, 224, 255});
         }
         return;
     }

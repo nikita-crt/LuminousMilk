@@ -1,5 +1,15 @@
 # Luminous Milk Release Notes
 
+## v0.1.5
+
+### Improved
+- **Custom Music & SFX player:** replaced the inherited summer landscape with a bespoke themed deck, horizon, orb glow, status pill, and footer for this port.
+- **Right-aligned XMB `PIC1.PNG`:** moved all title text, divider, and bunny art to the right so the PSP XMB game icon never covers them.
+- **Authentic `PC Original` text box:** replaced *Yosuga no Sora*'s sky-blue strip with a game-accurate **pitch-black terminal magenta** dialogue box (selectable under **Display & Fonts → Style → PC Original**).
+- **Custom theme pair:** replaced *Sora Summer* with **Milk Void / Milk Static** themes and matching live backgrounds.
+
+---
+
 ## v0.1.4
 
 ### Improved
