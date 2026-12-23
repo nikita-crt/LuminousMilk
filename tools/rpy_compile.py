@@ -421,8 +421,8 @@ def compile_label(
 
     # Special PSP-native handling for the 3 renpy.input() scenes (no keyboard on PSP!)
     if label == "d1":
-        q = "Entiendes lo que estoy diciendo?" if lang == "spanish" else "Do you understand what I'm saying?"
-        y_lbl = "Si" if lang == "spanish" else "Yes"
+        q = "¿Entiendes lo que estoy diciendo?" if lang == "spanish" else "Do you understand what I'm saying?"
+        y_lbl = "Sí" if lang == "spanish" else "Yes"
         n_lbl = "No"
         emit(OP_TEXT, "", "", q)
         emit(OP_HITRET, "1")
@@ -443,12 +443,12 @@ def compile_label(
         return ops, st, stats
 
     if label == "what":
-        q = "Lo prometes?" if lang == "spanish" else "Do you promise?"
+        q = "¿Lo prometes?" if lang == "spanish" else "Do you promise?"
         emit(OP_TEXT, "", "", q)
         emit(OP_HITRET, "1")
-        emit(OP_ADD_SELECT, "Si" if lang == "spanish" else "Yes", "")
+        emit(OP_ADD_SELECT, "Sí" if lang == "spanish" else "Yes", "")
         emit(OP_ADD_SELECT, "No", "")
-        emit(OP_ADD_SELECT, "Que paso?" if lang == "spanish" else "What happened?", "")
+        emit(OP_ADD_SELECT, "¿Qué pasó?" if lang == "spanish" else "What happened?", "")
         emit(OP_START_SELECT)
         if1 = emit(OP_IF, "ChkSelect(1)", "0")
         emit(OP_CHANGE, "sui")
@@ -462,15 +462,15 @@ def compile_label(
         return ops, st, stats
 
     if label == "body":
-        q = "Que ves?" if lang == "spanish" else "What do you see?"
+        q = "¿Qué ves?" if lang == "spanish" else "What do you see?"
         emit(OP_TEXT, "", "", q)
         emit(OP_HITRET, "1")
-        emit(OP_ADD_SELECT, "Un cadaver" if lang == "spanish" else "Corpse", "")
+        emit(OP_ADD_SELECT, "Un cadáver" if lang == "spanish" else "Corpse", "")
         emit(OP_ADD_SELECT, "Un cuerpo" if lang == "spanish" else "Body", "")
         emit(OP_ADD_SELECT, "...", "")
         emit(OP_START_SELECT)
         if1 = emit(OP_IF, "ChkSelect(3)", "0")
-        emit(OP_TEXT, "", "", "Segura?.." if lang == "spanish" else "Are you sure?..")
+        emit(OP_TEXT, "", "", "¿Segura?.." if lang == "spanish" else "Are you sure?..")
         emit(OP_HITRET, "2")
         ej = emit(OP_JUMP, "0")
         ops[if1] = (OP_IF, [st.intern("ChkSelect(3)"), st.intern(str(len(ops)))])
@@ -487,18 +487,23 @@ def compile_label(
                 break
         if rest_start > 0:
             compile_sublist(body_lines[rest_start:])
-        if next_fallback and (not ops or ops[-1][0] not in (OP_CHANGE, OP_JUMP)):
-            emit(OP_CHANGE, next_fallback)
+        # True ending (Achievement02_Milk1) returns cleanly instead of falling into bad ending `end`.
+        emit(OP_STOP_BGM, "1200")
+        emit(OP_CLEAR_CHAR, "")
+        emit(OP_BLACKOUT, "900")
+        emit(OP_TEXT, "", "", "-- FIN --" if lang == "spanish" else "-- THE END --")
+        emit(OP_HITRET, "9999")
+        stats["lines"] += 1
         return ops, st, stats
 
     if label == "end":
         emit(OP_CLEAR_CHAR, "")
         emit(OP_CG, "gg1")
         emit(OP_BGM, "9", "400")
-        emit(OP_TEXT, "", "", "Parece que 'Tu' no me estas ayudando en absoluto..." if lang == "spanish"
+        emit(OP_TEXT, "", "", "Parece que 'Tú' no me estás ayudando en absoluto..." if lang == "spanish"
              else "Looks like 'You' aren't helping me at all...")
         emit(OP_HITRET, "1")
-        emit(OP_TEXT, "", "", "Bien, la proxima vez probare algo diferente." if lang == "spanish"
+        emit(OP_TEXT, "", "", "Bien, la próxima vez probaré algo diferente." if lang == "spanish"
              else "Alright, I'll try something else next time.")
         emit(OP_HITRET, "2")
         emit(OP_STOP_BGM, "1200")

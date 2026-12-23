@@ -125,10 +125,21 @@ def build_data(game_dir: Path, out_data: Path, lang: str = "english") -> dict:
         nxt = STORY_LABELS[idx_i + 1] if idx_i + 1 < len(STORY_LABELS) else None
         ops, st, stats = rpy_compile.compile_label(lbl, labels[lbl], dial_map, str_map, known, lang, nxt)
         # Prepend starting BG if label doesn't immediately set one (so Flowchart jumps always look great!)
+        # IMPORTANT: shift all internal OP_IF / OP_JUMP PC targets by +1 when inserting at index 0!
         first_is_bg = any(op in (rpy_compile.OP_CG, rpy_compile.OP_BLACKOUT) for op, _ in ops[:4])
         if not first_is_bg and lbl in DEFAULT_BG:
+            shifted = []
+            for op, args in ops:
+                if op == rpy_compile.OP_IF and len(args) >= 2:
+                    old_tgt = int(st.items[args[1]])
+                    shifted.append((op, [args[0], st.intern(str(old_tgt + 1))] + args[2:]))
+                elif op == rpy_compile.OP_JUMP and len(args) >= 1:
+                    old_tgt = int(st.items[args[0]])
+                    shifted.append((op, [st.intern(str(old_tgt + 1))] + args[1:]))
+                else:
+                    shifted.append((op, args))
             bg_id = st.intern(DEFAULT_BG[lbl])
-            ops.insert(0, (rpy_compile.OP_CG, [bg_id]))
+            ops = [(rpy_compile.OP_CG, [bg_id])] + shifted
         (out_scripts / f"{lbl}.lrvn").write_bytes(rpy_compile.encode_lrvn(ops, st))
         order.append(lbl)
         totals["scenarios"] += 1

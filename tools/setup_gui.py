@@ -19,9 +19,7 @@ import subprocess
 import sys
 import tempfile
 import threading
-import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
 from typing import Callable, Optional
 from urllib.request import Request, urlopen
 
@@ -29,7 +27,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.1.1"
 GITHUB_REPO = "nikita-crt/LuminousMilk"
 RELEASES_API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 RELEASES_PAGE_URL = f"https://github.com/{GITHUB_REPO}/releases"
@@ -270,6 +268,9 @@ def open_folder(path: Path) -> None:
 
 
 def launch_gui() -> int:
+    import tkinter as tk
+    from tkinter import filedialog, messagebox, ttk
+
     # Milk Void (Milk inside a bag of milk) palette
     BG = "#0A0008"
     PANEL = "#1A0213"

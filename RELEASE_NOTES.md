@@ -1,5 +1,28 @@
 # Luminous Milk Release Notes
 
+## v0.1.1
+
+Major QA bugfix release covering **English & Spanish** gameplay, branching logic, long choice wrapping, and exact save/load restoration.
+
+### Fixed
+
+- **Shifted jump targets across 21/23 scenes (`build_milk_data.py`):** prepending `DEFAULT_BG` at index `0` now shifts every internal `OP_IF` / `OP_JUMP` PC target by `+1`, fixing 100+ choice and `bend_points` jumps.
+- **Full Spanish UTF-8 accent support (`vn_engine.cpp`):** `to_ascii_safe()` now preserves printable Latin-1 characters (`á é í ó ú ñ ü ¿ ¡ Á É Í Ó Ú Ñ Ü`) instead of replacing them with `?`, verified cleanly across all 4 embedded fonts.
+- **UTF-8 typewriter boundary snap (`vn_engine.cpp`):** added `utf8_snap_len()` so multi-byte accented characters never slice mid-character during reveal.
+- **True ending flow (`rpy_compile.py`, `vn_engine.hpp`):** `body` now ends cleanly on `-- THE END --` / `-- FIN --` instead of falling through into the bad ending (`end`). Restored Spanish accents & `¿` in handcrafted `d1`, `what`, `body`, and `end` strings, and updated `kTotalScriptLines` to `265`.
+- **Auto-wrapping long choice cards (`vn_engine.cpp`):** choices up to 186 chars (17 EN / 15 ES) now wrap cleanly across up to 4–5 centered lines inside `444 px` Milk Void cards instead of overflowing off the `480 px` PSP screen.
+- **Exact save/load state restoration (`vn_engine.cpp`):** removed unconditional `OP_ON_FLAG` replay during `load_state_file()` (which silently inflated `bend_points` to `3` on reload) and restored the exact `OP_TEXT` dialogue line when loading a save made on dialogue.
+- **Headless CLI support (`setup_gui.py`):** moved `tkinter` imports inside `launch_gui()` so `--game-dir` / `--out` / `--lang` CLI mode works even on Linux systems without `libtk`.
+
+### Verified (EN + ES QA)
+
+- **23 / 23 scenes** verified in both English and Spanish (`0` bytecode jump errors, `0` corrupted `?` accents, `body` true ending stops cleanly, `ch4`/`ch6` with `bend_points = 3` reach `end`).
+- **Save / Load slot 1** exact round-trip verified (scenario, PC, line, `flag 10`, and continuation into `ch2`).
+- **Visual checks:** Spanish accents and longest wrapped choices (`179`-char `die` submenu) verified pixel-clean at `480×272`.
+- **Museum / Gallery & setup CLI:** `16` BGs, `7` overlays, `14` BGM, `8` SFX, `23` scripts, PSP auto-routing, `diagnose_install`, and `ffmpeg` detection all pass.
+
+---
+
 ## v0.1.0
 
 First public release of **Luminous Milk** — bring your legal PC copy of *Milk inside a bag of milk inside a bag of milk* (Ren'Py `RPA-3.0`) to **PSP**, **PPSSPP**, **Windows**, and **Linux** with zero copyrighted assets included.
