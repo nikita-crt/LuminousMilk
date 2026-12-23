@@ -1679,14 +1679,14 @@ void VnEngine::render_choices(float elapsed) const {
 
 void VnEngine::render_backlog() const {
     SoftText &st = soft_text();
-    const Rgba bg = light_theme_ ? Rgba{250, 252, 255, 238} : Rgba{20, 22, 48, 238};
-    const Rgba outer = light_theme_ ? Rgba{94, 138, 214, 230} : Rgba{176, 168, 232, 218};
-    const Rgba inner = light_theme_ ? Rgba{168, 196, 240, 145} : Rgba{132, 138, 198, 95};
-    const Rgba title_c = light_theme_ ? Rgba{58, 98, 184, 255} : Rgba{244, 218, 162, 255};
-    const Rgba txt_c = light_theme_ ? Rgba{42, 48, 68, 255} : Rgba{242, 240, 252, 255};
-    const Rgba muted_c = light_theme_ ? Rgba{92, 108, 144, 255} : Rgba{182, 180, 212, 255};
-    const Rgba line_c = light_theme_ ? Rgba{172, 198, 238, 180} : Rgba{112, 118, 176, 145};
-    const Rgba sel_bg = light_theme_ ? Rgba{216, 230, 254, 220} : Rgba{64, 70, 126, 210};
+    const Rgba bg = light_theme_ ? Rgba{250, 252, 255, 238} : Rgba{12, 0, 10, 244};
+    const Rgba outer = light_theme_ ? Rgba{94, 138, 214, 230} : Rgba{202, 58, 190, 222};
+    const Rgba inner = light_theme_ ? Rgba{168, 196, 240, 145} : Rgba{132, 28, 122, 108};
+    const Rgba title_c = light_theme_ ? Rgba{58, 98, 184, 255} : Rgba{244, 142, 236, 255};
+    const Rgba txt_c = light_theme_ ? Rgba{42, 48, 68, 255} : Rgba{255, 234, 248, 255};
+    const Rgba muted_c = light_theme_ ? Rgba{92, 108, 144, 255} : Rgba{228, 174, 222, 255};
+    const Rgba line_c = light_theme_ ? Rgba{172, 198, 238, 180} : Rgba{152, 34, 138, 152};
+    const Rgba sel_bg = light_theme_ ? Rgba{216, 230, 254, 220} : Rgba{106, 10, 56, 220};
 
     ui_draw_double_card(renderer_, 12, 10, kScreenW - 24, kScreenH - 20, 12, bg, outer, inner, {14, 16, 36, 95});
     ui_draw_ribbon_bow(renderer_, 32, 25, title_c, light_theme_ ? Rgba{255, 255, 255, 255} : Rgba{255, 248, 232, 255});
@@ -2205,7 +2205,9 @@ bool VnEngine::load_state_file(const std::string &path) {
     if (!load_scenario(saved.scenario, 0, false)) return false;
     // Replay visual/audio state up to saved.pc without letting unchosen branch flags corrupt saved.flags.
     const std::size_t target_pc = std::min(saved.pc, ops_.size());
-    const std::size_t replay_end = (target_pc > 0 && ops_[target_pc - 1].opcode == OP_TEXT) ? (target_pc - 1) : target_pc;
+    const bool saved_on_text = (target_pc > 0 && ops_[target_pc - 1].opcode == OP_TEXT);
+    const bool saved_on_select = (target_pc > 0 && ops_[target_pc - 1].opcode == OP_START_SELECT);
+    const std::size_t replay_end = (saved_on_text || saved_on_select) ? (target_pc - 1) : target_pc;
     while (pc_ < replay_end) {
         const Instruction &ins = ops_[pc_++];
         if (ins.opcode == OP_CG && !ins.args.empty()) {
@@ -2223,10 +2225,25 @@ bool VnEngine::load_state_file(const std::string &path) {
         else if (ins.opcode == OP_STOP_ENV_SE) stop_env_se();
         else if (ins.opcode == OP_TONE && !ins.args.empty()) set_tone(str(ins.args[0]));
         else if (ins.opcode == OP_BLACKOUT) blackout_ = true;
+        else if (ins.opcode == OP_ADD_SELECT && !ins.args.empty()) {
+            const std::string txt = to_ascii_safe(str(ins.args[0]));
+            const std::string hint = ins.args.size() >= 2 ? to_ascii_safe(str(ins.args[1])) : std::string();
+            pending_choices_.push_back(ChoiceItem{txt, hint});
+        } else if (ins.opcode == OP_START_SELECT) {
+            pending_choices_.clear();
+        }
     }
     flags_.clear();
     for (int fid : saved.flags) flags_.insert(fid);
-    if (target_pc > 0 && ops_[target_pc - 1].opcode == OP_TEXT && ops_[target_pc - 1].args.size() >= 3) {
+    if (saved_on_select && !pending_choices_.empty()) {
+        pc_ = target_pc;
+        choosing_ = true;
+        choice_sel_ = 0;
+        waiting_ = false;
+        return true;
+    }
+    pending_choices_.clear();
+    if (saved_on_text && ops_[target_pc - 1].args.size() >= 3) {
         const Instruction &txt = ops_[target_pc - 1];
         pc_ = target_pc;
         speaker_ = to_ascii_safe(str(txt.args[0]));
