@@ -93,6 +93,14 @@ PY="${PYTHON:-python3}"
 mv "$SETUP_STAGE/dist/LuminousMilkSetup" "$APPDIR/usr/lib/setup"
 chmod +x "$APPDIR/usr/lib/setup/LuminousMilkSetup"
 
+if [[ -n "${EBOOT_PATH:-}" && -f "$EBOOT_PATH" ]]; then
+  cp "$EBOOT_PATH" "$APPDIR/usr/bin/EBOOT.PBP"
+  echo "Bundled EBOOT.PBP from $EBOOT_PATH"
+elif [[ -f "$ROOT/build/EBOOT.PBP" ]]; then
+  cp "$ROOT/build/EBOOT.PBP" "$APPDIR/usr/bin/EBOOT.PBP"
+  echo "Bundled EBOOT.PBP from $ROOT/build/EBOOT.PBP"
+fi
+
 cat > "$APPDIR/AppRun" <<'EOF'
 #!/bin/sh
 HERE="$(dirname "$(readlink -f "$0")")"

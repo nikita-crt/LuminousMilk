@@ -1,5 +1,15 @@
 # Luminous Milk Release Notes
 
+## v0.1.3
+
+### Fixed
+- **Exact save/load restoration**: `load_state_file()` now stops replay before `OP_TEXT` and restores exact saved line & PC (`SAVE_LOAD=1`).
+- **Setup GUI PSP-label routing**: fixed `resolve_install_target()` so drives labeled `PSP` always install into `PSP/GAME/LuminousMilk/`.
+- **AppImage parity**: `LuminousMilkSetup-x86_64.AppImage` now bundles `EBOOT.PBP` inside `usr/bin/EBOOT.PBP`.
+- **UI & Docs consistency**: fixed status text (no bogus missing-voice / 3-ending copy) and save slot count (36).
+
+---
+
 ## v0.1.2
 
 ### Added

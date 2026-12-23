@@ -44,7 +44,7 @@ namespace {
 
 constexpr int kScreenW = 480;
 constexpr int kScreenH = 272;
-constexpr const char *kVersion = "0.1.2";
+constexpr const char *kVersion = "0.1.3";
 
 // Lightweight crash log + unclean-exit breadcrumb (works on PSP, Linux & Windows).
 // Keeps crash.log at <data_dir>/crash.log and tracks last state in <data_dir>/last_session.txt.
@@ -2369,9 +2369,8 @@ int main(int argc, char **argv) {
             lr::ui_draw_double_card(renderer, 20, 52, 440, 180, 12, t.panel_bg, t.accent, t.panel_inner, t.panel_shadow);
             st.draw(38, 66, "Your game is ready, but some optional extras are missing:", t.text, 11, lr::FontKind::Body);
             lr::ui_draw_lace_divider(renderer, 36, 90, 408, t.divider, t.accent);
-            st.draw(42, 102, has_voices ? "Voice Acting (voice.pak):   Installed" : "Voice Acting (voice.pak):   Missing",
-                    has_voices ? t.mint : t.gold, 11, lr::FontKind::Title);
-            st.draw(42, 124, "Full Story & All 3 Endings: Installed", t.mint, 11, lr::FontKind::Title);
+            st.draw(42, 102, "Languages (EN / ES):        Supported", t.mint, 11, lr::FontKind::Title);
+            st.draw(42, 124, "Full Story (23 Scenes):     Installed", t.mint, 11, lr::FontKind::Title);
             lr::ui_draw_lace_divider(renderer, 36, 152, 408, t.divider, t.accent);
             st.draw(38, 164, "No extra packs are needed for Luminous Milk.", t.muted, 10, lr::FontKind::Body);
             st.draw(38, 182, "Convert game/archive.rpa with LuminousMilkSetup.", t.muted, 10, lr::FontKind::Body);

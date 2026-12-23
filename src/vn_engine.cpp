@@ -2202,10 +2202,11 @@ bool VnEngine::write_state_file(const std::string &path) const {
 bool VnEngine::load_state_file(const std::string &path) {
     SaveState saved;
     if (!read_save_file(path, saved)) return false;
-    flags_.clear();
-    for (int fid : saved.flags) flags_.insert(fid);
     if (!load_scenario(saved.scenario, 0, false)) return false;
-    while (pc_ < saved.pc && pc_ < ops_.size()) {
+    // Replay visual/audio state up to saved.pc without letting unchosen branch flags corrupt saved.flags.
+    const std::size_t target_pc = std::min(saved.pc, ops_.size());
+    const std::size_t replay_end = (target_pc > 0 && ops_[target_pc - 1].opcode == OP_TEXT) ? (target_pc - 1) : target_pc;
+    while (pc_ < replay_end) {
         const Instruction &ins = ops_[pc_++];
         if (ins.opcode == OP_CG && !ins.args.empty()) {
             const std::string cg = str(ins.args[0]);
@@ -2222,21 +2223,20 @@ bool VnEngine::load_state_file(const std::string &path) {
         else if (ins.opcode == OP_STOP_ENV_SE) stop_env_se();
         else if (ins.opcode == OP_TONE && !ins.args.empty()) set_tone(str(ins.args[0]));
         else if (ins.opcode == OP_BLACKOUT) blackout_ = true;
-        // Do NOT replay OP_ON_FLAG / OP_ON_GLOBAL_FLAG unconditionally — exact flags were restored from saved.flags above!
     }
-    // Restore the exact dialogue line when the save was captured waiting on OP_TEXT (pc_ sits right after it).
-    if (saved.pc >= 1 && saved.pc <= ops_.size() &&
-        ops_[saved.pc - 1].opcode == OP_TEXT && ops_[saved.pc - 1].args.size() >= 3) {
-        const Instruction &t = ops_[saved.pc - 1];
-        speaker_ = to_ascii_safe(str(t.args[0]));
-        voice_ = str(t.args[1]);
-        line_ = to_ascii_safe(str(t.args[2]));
-        line_start_elapsed_ = -1.f;
-        line_done_elapsed_ = last_elapsed_;
-        line_fully_shown_ = true;
+    flags_.clear();
+    for (int fid : saved.flags) flags_.insert(fid);
+    if (target_pc > 0 && ops_[target_pc - 1].opcode == OP_TEXT && ops_[target_pc - 1].args.size() >= 3) {
+        const Instruction &txt = ops_[target_pc - 1];
+        pc_ = target_pc;
+        speaker_ = to_ascii_safe(str(txt.args[0]));
+        voice_ = str(txt.args[1]);
+        line_ = to_ascii_safe(str(txt.args[2]));
         waiting_ = true;
+        line_fully_shown_ = true;
         return true;
     }
+    pc_ = target_pc;
     waiting_ = false;
     run_until_pause();
     return true;

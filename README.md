@@ -31,7 +31,7 @@
 - **16 backgrounds & 7 overlays** framed cleanly in crisp `4:3` centered on pure black `480×272`
 - **14 BGM & 8 SFX tracks** converted cleanly to `.ogg` (using bundled `imageio-ffmpeg` — no manual `ffmpeg` install needed!)
 - **Milk Void** default dark black-and-magenta UI aesthetic tuned for the game (with optional light theme in Settings)
-- Full engine features: **35 save slots**, backlog, auto-mode, skip mode, CG gallery & wallpaper export, **Milk Soundtrack Player** & WAV export, control remapping, and crash logging.
+- Full engine features: **36 save slots**, backlog, auto-mode, skip mode, CG gallery & wallpaper export, **Milk Soundtrack Player** & WAV export, control remapping, and crash logging.
 - Includes the **`SDL_mutex` audio-thread race fix** inherited from *Luminous Song* v0.1.1 / *Luminous Rabbits* v0.1.2.
 
 ## Quick Setup (GUI Installer)

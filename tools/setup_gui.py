@@ -27,7 +27,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-APP_VERSION = "0.1.2"
+APP_VERSION = "0.1.3"
 GITHUB_REPO = "nikita-crt/LuminousMilk"
 RELEASES_API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 RELEASES_PAGE_URL = f"https://github.com/{GITHUB_REPO}/releases"
@@ -153,6 +153,10 @@ def detect_psp_roots() -> list[Path]:
 def resolve_install_target(raw_path: Path) -> tuple[Path, bool]:
     if _is_psp_root(raw_path):
         return raw_path / "PSP" / "GAME" / GAME_FOLDER_NAME, True
+    if raw_path.name.upper() == "GAME" and _is_psp_root(raw_path.parent):
+        return raw_path.parent / "PSP" / "GAME" / GAME_FOLDER_NAME, True
+    if raw_path.parent.name.upper() == "GAME" and _is_psp_root(raw_path.parent.parent):
+        return raw_path.parent.parent / "PSP" / "GAME" / raw_path.name, True
     if raw_path.name.upper() == "PSP" and (raw_path / "GAME").is_dir():
         return raw_path / "GAME" / GAME_FOLDER_NAME, True
     if raw_path.name.upper() == "GAME" and raw_path.parent.name.upper() == "PSP":
