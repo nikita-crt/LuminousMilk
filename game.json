@@ -1,0 +1,13 @@
+{
+  "slug": "LuminousMilk",
+  "title": "Luminous Milk",
+  "desktop_name": "Luminous Milk Setup",
+  "desktop_comment": "Install Milk inside a bag of milk on PSP and PC (bring your own game data)",
+  "game_name": "Milk inside a bag of milk",
+  "engine": "Ren'Py",
+  "accent": "#DA6AD2",
+  "min_scripts": 20,
+  "has_voices": false,
+  "has_videos": false,
+  "video_source": "none"
+}

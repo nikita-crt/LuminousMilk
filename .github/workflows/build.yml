@@ -100,6 +100,7 @@ jobs:
             --add-data "tools/rpa_extract.py;." `
             --add-data "tools/rpy_compile.py;." `
             --add-data "tools/build_milk_data.py;." `
+            --add-data "tools/setup_base.py;." `
             --add-data "assets/logo_120.png;." `
             tools/setup_gui.py
           Copy-Item dist/LuminousMilkSetup.exe dist_win/LuminousMilkSetup.exe

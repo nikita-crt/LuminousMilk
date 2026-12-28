@@ -89,6 +89,7 @@ PY="${PYTHON:-python3}"
   --add-data "$ROOT/tools/rpa_extract.py:." \
   --add-data "$ROOT/tools/rpy_compile.py:." \
   --add-data "$ROOT/tools/build_milk_data.py:." \
+  --add-data "$ROOT/tools/setup_base.py:." \
   --add-data "$ROOT/assets/logo_120.png:." \
   "$ROOT/tools/setup_gui.py"
 
@@ -128,16 +129,7 @@ esac
 EOF
 chmod +x "$APPDIR/AppRun"
 
-cat > "$APPDIR/LuminousMilkSetup.desktop" <<'EOF'
-[Desktop Entry]
-Type=Application
-Name=Luminous Milk Setup
-Comment=Install Milk inside a bag of milk on PSP and PC (bring your own game data)
-Exec=LuminousMilkSetup
-Icon=luminousmilk
-Categories=Game;
-Terminal=false
-EOF
+"$PY" "$ROOT/tools/gen_desktop.py" "$ROOT/game.json" "$APPDIR/LuminousMilkSetup.desktop"
 
 cp "$ROOT/assets/logo_120.png" "$APPDIR/luminousmilk.png"
 cp "$ROOT/assets/logo_120.png" "$APPDIR/.DirIcon"
