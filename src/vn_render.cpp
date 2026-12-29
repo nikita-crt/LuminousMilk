@@ -460,6 +460,13 @@ void VnEngine::render(float elapsed, bool paused) {
         draw_bg_layer(bg_texture_, bg_is_solid_, bg_solid_, 255);
     }
 
+    // Milk inside a bag of milk BGs (bg1, bg2, bg4, bg5, bg7, bg8, bg11) bake the original
+    // Ren'Py purple textbox border at y=177..178 over pure black void. Mask it cleanly so
+    // only our crisp dialogue box frame is visible.
+    if (!blackout_ && !bg_is_solid_ && bg_name_.rfind("bg", 0) == 0) {
+        fill(renderer_, 0, 175, kScreenW, kScreenH - 175, 0, 0, 0, 255);
+    }
+
     if (!blackout_ && !bg_is_solid_) {
         // Count active sprites and check if multiple characters share x=0 (stacked at center).
         int active_count = 0;

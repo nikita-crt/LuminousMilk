@@ -1,3 +1,12 @@
+## v0.1.17
+
+- **Eliminated baked purple double-textbox frame:** `bg1`, `bg2`, `bg4`, `bg5`, `bg7`, `bg8`, and `bg11` in *Milk inside a bag of milk* contain the original Ren'Py textbox outline baked into `y=177..178` over pure black void. Masked `y >= 175` cleanly in `VnEngine::render()` for `bg*` backdrops (works on existing `psp_data/` installs immediately without leaving `gg1`/`mm1`/`mm2` affected).
+- Synced `kVersion` and `APP_VERSION` to **`0.1.17`**.
+
+> **Note:** No copyrighted game files are included. Supply your own PC copy of the game.
+
+---
+
 ## v0.1.16
 
 - **Fixed ghost double textbox bug:** filtered the original Ren'Py textbox sprite (`char/tb.png`) in `VnEngine::set_char()` so it never draws a second purple frame behind the active dialogue box.
