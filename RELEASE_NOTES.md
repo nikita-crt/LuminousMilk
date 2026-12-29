@@ -1,3 +1,12 @@
+## v0.1.14
+
+- Added Windows in-place self-updater to Setup launcher (downloads `.exe.new`, swaps via `.bat`, and relaunches automatically instead of only showing the GitHub URL).
+- Synced launcher `APP_VERSION` to `0.1.14`.
+
+> **Note:** No copyrighted game files are included. Supply your own PC copy of the game.
+
+---
+
 ## v0.1.13
 
 - Fixed the 1-frame Auto Mode text flicker when advancing to the next line.
