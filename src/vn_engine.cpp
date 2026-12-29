@@ -1037,6 +1037,9 @@ void VnEngine::set_char(const std::string &name, int x, int y, int order, bool a
     if (name.empty())
         return;
     const std::string key = lower_str(name);
+    // Skip original Ren'Py textbox overlay sprite (char/tb.png) so it never renders behind our box.
+    if (key == "tb" || key == "textbox")
+        return;
     const std::string path = data_dir_ + "/char/" + key + ".png";
     SDL_Surface *surf = IMG_Load(path.c_str());
     if (surf == nullptr)

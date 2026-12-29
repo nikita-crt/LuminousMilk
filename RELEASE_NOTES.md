@@ -1,3 +1,12 @@
+## v0.1.16
+
+- **Fixed ghost double textbox bug:** filtered the original Ren'Py textbox sprite (`char/tb.png`) in `VnEngine::set_char()` so it never draws a second purple frame behind the active dialogue box.
+- **Synced version strings:** `kVersion` (`0.1.8` → **`0.1.16`**) and `APP_VERSION` (`0.1.15` → **`0.1.16`**), and removed the unused `has_voices` compiler warning in `src/main.cpp`.
+
+> **Note:** No copyrighted game files are included. Supply your own PC copy of the game.
+
+---
+
 ## v0.1.15
 
 - Fixed Windows self-updater asset lookup to download and extract `<Game>-Windows-and-PSP.zip` (replacing `<Game>Setup.exe` + `EBOOT.PBP` in place and relaunching automatically).
