@@ -19,6 +19,8 @@ Bring your legal PC copy of **Milk inside a bag of milk** (Ren'Py `RPA-3.0`) to 
 >
 > *Milk inside a bag of milk inside a bag of milk* is a **non-explicit** psychological visual novel depicting **severe anxiety, psychosis, intrusive thoughts, mental distress**, and stark high-contrast magenta/black visuals.
 >
+**Supported PC version:** *Milk inside a bag of milk inside a bag of milk* — PC Steam / itch.io Windows edition (Ren'Py `RPA-3.0`).
+
 > This repository contains **ZERO copyrighted, NSFW, or explicit game content** — only original MIT-licensed engine code, conversion tools, open-source fonts, documentation, and original branding. You must supply your own legally obtained PC copy to build and run it.
 
 ---
