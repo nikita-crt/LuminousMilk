@@ -47,6 +47,7 @@ enum Opcode : std::uint8_t {
     OP_LEAVE = 26,
     OP_CAMERA = 27,
     OP_TONE = 28,
+    OP_SHAKE = 32,
 };
 
 std::string lower_str(std::string s) {
@@ -197,6 +198,8 @@ bool VnEngine::load_scenario(const std::string &stem, std::size_t start_pc, bool
         flash_active_ = false;
         cam_from_x_ = cam_from_y_ = cam_to_x_ = cam_to_y_ = 0;
         cam_start_ = -1.f;
+        shake_amp_ = 0;
+        shake_start_ = -1.f;
     }
     lines_since_autosave_ = 0;
     if (auto_run)
@@ -363,6 +366,16 @@ void VnEngine::run_until_pause() {
             speaker_.clear();
             line_.clear();
             break;
+        case OP_SHAKE:
+            if (textbox_prefs_.screen_effects && !skip_mode_) {
+                const int amp = ins.args.empty() ? 6 : std::atoi(str(ins.args[0]).c_str());
+                const int ms = ins.args.size() >= 2 ? std::atoi(str(ins.args[1]).c_str()) : 400;
+                shake_amp_ = std::max(1, std::min(amp, 16));
+                shake_start_ = -2.f;
+                shake_dur_ = std::max(0.08f, static_cast<float>(ms) / 1000.f) *
+                             effects_speed_mul(textbox_prefs_.effects_speed);
+            }
+            break;
         default:
             break;
         }
@@ -469,6 +482,8 @@ void VnEngine::step_scenario(int delta) {
     flash_active_ = false;
     cam_from_x_ = cam_from_y_ = cam_to_x_ = cam_to_y_ = 0;
     cam_start_ = -1.f;
+    shake_amp_ = 0;
+    shake_start_ = -1.f;
     pending_choices_.clear();
     choosing_ = false;
     skip_mode_ = false;

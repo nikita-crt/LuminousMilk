@@ -34,6 +34,7 @@ OP_ON_FLAG = 18
 OP_IF = 20
 OP_JUMP = 21
 OP_FLASH = 22
+OP_SHAKE = 32
 
 BG_IMAGES = {"bg", "bg1", "bg2", "bg3", "bg4", "bg5", "bg52", "bg6", "bg7", "bg8", "bg9", "bg10", "bg11"}
 OVERLAY_IMAGES = {"mom", "o", "yo", "m1", "m2", "tb", "gg1"}
@@ -341,7 +342,7 @@ def compile_label(
                     emit(OP_CHAR, img, "0", "0", "1")
                     stats["chars"] += 1
                 if "shake" in rest:
-                    emit(OP_FLASH, "red", "220")
+                    emit(OP_SHAKE, "8", "420")
                 i += 1
                 continue
             mh = re.match(r"^hide\s+([A-Za-z0-9_]+)", s)

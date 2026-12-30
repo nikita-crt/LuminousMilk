@@ -1,3 +1,12 @@
+## v0.1.23
+
+- **Authentic screen shakes (`src/vn_engine.hpp`, `src/vn_vm.cpp`, `src/vn_render.cpp`, `tools/rpy_compile.py`):** wired decaying deferred-clock `OP_SHAKE = 32` into the C++ engine and compiled all 24 `at shake` psychological horror cues in `bad.rpy` to real screen shakes instead of red flashes.
+- **Authentic em-dash rendering (`src/vn_engine.cpp`):** `to_ascii_safe()` now preserves `U+2014`/`U+2015` (`—`) as true UTF-8 em-dashes.
+- **Modular script rebuilder & sprite cap (`tools/build_milk_data.py`):** extracted `build_scripts()` for fast one-click script rebuilds in Luminous Hub (`v0.2.5+`) and capped `to_4x3_psp_char()` via `min(272/h, 480/w)`.
+- **Upgrade tip:** Update **`EBOOT.PBP`** and optionally run **Rebuild Scripts** in Luminous Hub (`v0.2.5+`) to switch `at shake` cues to real screen shakes!
+
+---
+
 ## v0.1.22
 
 - **Deferred FX clocks & responsive transitions (`src/vn_engine.cpp`, `src/vn_vm.cpp`, `src/vn_render.cpp`):** defers `bg_fade`, `flash`, `camera`, `zoom`, `shake`, `char_fade`, `move_char`, and `trans_start` until the first rendered frame (`-1.f`/`-2.f`) so Memory Stick I/O never eats animations; pauses typewriter/Auto Mode during active transitions and lets Confirm (`X`) finish transitions immediately without skipping unread dialogue.

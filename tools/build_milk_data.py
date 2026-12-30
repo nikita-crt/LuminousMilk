@@ -63,8 +63,10 @@ def to_4x3_psp_bg(im: Image.Image) -> Image.Image:
 
 def to_4x3_psp_char(im: Image.Image) -> Image.Image:
     rgba = im.convert("RGBA")
-    tw = round(PSP_H * rgba.width / rgba.height)
-    return rgba.resize((tw, PSP_H), Image.Resampling.LANCZOS)
+    scale = min(PSP_H / rgba.height, PSP_W / rgba.width)
+    tw = max(1, round(rgba.width * scale))
+    th = max(1, round(rgba.height * scale))
+    return rgba.resize((tw, th), Image.Resampling.LANCZOS)
 
 
 def convert_audio_to_ogg(raw: bytes, dst: Path, src_ext: str, mono: bool = False) -> None:
@@ -84,21 +86,9 @@ def convert_audio_to_ogg(raw: bytes, dst: Path, src_ext: str, mono: bool = False
         raise RuntimeError(f"ffmpeg failed converting {dst.name}")
 
 
-def build_data(game_dir: Path, out_data: Path, lang: str = "english") -> dict:
-    rpa_path = game_dir / "game" / "archive.rpa"
-    if not rpa_path.is_file():
-        raise FileNotFoundError(f"Missing {rpa_path}")
-
+def build_scripts(rpa_path: Path, out_scripts: Path, lang: str = "english") -> dict:
     arc = rpa_extract.RpaArchive(rpa_path)
-    out_scripts = out_data / "scripts"
-    out_bg = out_data / "bg"
-    out_char = out_data / "char"
-    out_bgm = out_data / "bgm"
-    out_se = out_data / "se"
-    for d in (out_scripts, out_bg, out_char, out_bgm, out_se):
-        d.mkdir(parents=True, exist_ok=True)
-
-    # 1. Scripts + translation
+    out_scripts.mkdir(parents=True, exist_ok=True)
     bad_txt = arc.read("bad.rpy").decode("utf-8", errors="replace")
     tl_path = f"tl/{lang}/bad.rpy"
     dial_map, str_map = {}, {}
@@ -146,6 +136,25 @@ def build_data(game_dir: Path, out_data: Path, lang: str = "english") -> dict:
         for k in ("lines", "choices", "bgs", "chars", "bgm", "se", "untranslated"):
             totals[k] += stats[k]
     (out_scripts / "order.txt").write_text("\n".join(order) + "\n", encoding="utf-8")
+    return totals
+
+
+def build_data(game_dir: Path, out_data: Path, lang: str = "english") -> dict:
+    rpa_path = game_dir / "game" / "archive.rpa"
+    if not rpa_path.is_file():
+        raise FileNotFoundError(f"Missing {rpa_path}")
+
+    arc = rpa_extract.RpaArchive(rpa_path)
+    out_scripts = out_data / "scripts"
+    out_bg = out_data / "bg"
+    out_char = out_data / "char"
+    out_bgm = out_data / "bgm"
+    out_se = out_data / "se"
+    for d in (out_scripts, out_bg, out_char, out_bgm, out_se):
+        d.mkdir(parents=True, exist_ok=True)
+
+    # 1. Scripts + translation
+    totals = build_scripts(rpa_path, out_scripts, lang)
 
     # 2. Images (keep crisp 4:3 framing on pure black 480x272)
     n_bg = n_ch = 0

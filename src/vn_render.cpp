@@ -438,7 +438,21 @@ void VnEngine::render(float elapsed, bool paused) {
             cam_dy = cam_from_y_ + static_cast<int>((cam_to_y_ - cam_from_y_) * ease);
         }
     }
-    const int bg_margin = (cam_dx != 0 || cam_dy != 0) ? 16 : 0;
+    if (shake_start_ != -1.f) {
+        if (shake_start_ < 0.f)
+            shake_start_ = elapsed;
+        const float st_f = (elapsed - shake_start_) / std::max(0.05f, shake_dur_);
+        if (st_f >= 1.f) {
+            shake_start_ = -1.f;
+            shake_amp_ = 0;
+        } else {
+            const float decay = 1.f - std::max(0.f, st_f);
+            const float ang = (elapsed - shake_start_) * 48.f;
+            cam_dx += static_cast<int>(std::sin(ang) * static_cast<float>(shake_amp_) * decay);
+            cam_dy += static_cast<int>(std::cos(ang * 1.3f) * static_cast<float>(shake_amp_) * 0.6f * decay);
+        }
+    }
+    const int bg_margin = (cam_dx != 0 || cam_dy != 0) ? std::max(16, shake_amp_ + 2) : 0;
 
     auto draw_bg_layer = [&](SDL_Texture *tex, bool is_solid, SDL_Color solid, std::uint8_t alpha) {
         SDL_Rect full{-bg_margin + cam_dx, -bg_margin + cam_dy, kScreenW + bg_margin * 2,
