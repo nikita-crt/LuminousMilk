@@ -1,3 +1,12 @@
+## v0.1.21
+
+- **Instant memory-only Save/Load replay (`src/vn_engine.hpp`, `src/vn_engine.cpp`):** rewritten `load_state_file()` replays `0..saved.pc` in RAM with zero intermediate Memory Stick I/O, saves/restores `C <last_select>` (backward-compatible) for `OP_IF`/`OP_JUMP`, clears sprites on `OP_BLACKOUT`, and restores camera/tone state.
+- **Deterministic sprite Z-order (`src/vn_engine.cpp`):** switched sprite sorting to `std::stable_sort`.
+- No script rebuild required — just update **`EBOOT.PBP`** (via Luminous Hub or GitHub Releases).
+- Synced `kVersion` and `APP_VERSION` to **`0.1.21`**.
+
+---
+
 ## v0.1.20
 
 - **Setup Launcher reliability & Windows/Linux polish (`tools/setup_gui.py`, `tools/setup_base.py`):**
